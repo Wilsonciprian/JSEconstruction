@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSE Construction</title>
+  <style>
+    :root {
+      --bg-dark: #0B1220;
+      --bg-card: #131C31;
+      --bg-card-soft: #1A2540;
+      --accent: #38BDF8;
+      --accent-dark: #0284C7;
+      --gold-slate: #CBD5E1;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: rgba(148, 163, 184, 0.2);
+      --radius: 16px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      line-height: 1.55;
+      background: linear-gradient(180deg, #0B1220 0%, #0F172A 50%, #0B1220 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Sticky Mobile Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(11, 18, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .topbar-cta {
+      background: var(--accent-dark);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 36px;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 55%),
+        linear-gradient(180deg, #0F172A 0%, #0B1220 100%);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .hero p {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-dark), #0369A1);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+
+    /* Sections */
+    .section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-tag {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .section h2 {
+      font-size: 1.55rem;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .service-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Projects */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .project-gallery {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 8px;
+      padding: 10px;
+      background: #080E1A;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .project-gallery::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .project-gallery::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+    }
+
+    .project-photo {
+      flex: 0 0 88%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      scroll-snap-align: center;
+      cursor: zoom-in;
+      background: #131C31;
+    }
+
+    .project-gallery.single .project-photo {
+      flex: 0 0 100%;
+    }
+
+    .project-body {
+      padding: 18px 18px 20px;
+    }
+
+    .project-key-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .project-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      white-space: pre-line;
+      margin-bottom: 10px;
+    }
+
+    .photo-count-hint {
+      font-size: 0.76rem;
+      color: var(--accent);
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Contact Form & Info */
+    .contact-info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .contact-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      gap: 10px;
+    }
+
+    .contact-pill strong {
+      color: var(--accent);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+    }
+
+    .contact-pill span {
+      word-break: break-word;
+    }
+
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--gold-slate);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0B1220;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #A7F3D0;
+    }
+
+    .status-msg.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #FECACA;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 30px 18px 42px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .footer a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(5, 9, 18, 0.94);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 88vh;
+      border-radius: 12px;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    @media (min-width: 600px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .btn-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <a href="#top" class="brand" id="company-brand">JSE <span>Construction</span></a>
+    <a href="#contact" class="topbar-cta">Request Quote</a>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="hero">
+    <div class="container">
+      <span class="eyebrow">Hospitality &amp; Commercial Construction</span>
+      <h1 id="hero-title">Transforming Hotels &amp; Commercial Spaces</h1>
+      <p id="hero-desc">
+        Specializing in comprehensive hotel renovations, guest room upgrades, common-area improvements, and commercial construction delivered on schedule and on budget.
+      </p>
+      <div class="btn-row">
+        <a href="#projects" class="btn btn-primary">View Our Projects</a>
+        <a href="#contact" class="btn btn-secondary">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Services -->
+  <section id="services" class="section">
+    <div class="container">
+      <span class="section-tag">What We Do</span>
+      <h2>Our Services</h2>
+      <p class="section-sub">Turnkey renovation trades executed with minimal guest disruption.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">&#9889;</div>
+          <div class="service-title">Electrical Upgrades</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#128295;</div>
+          <div class="service-title">Plumbing Renovation</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#129521;</div>
+          <div class="service-title">Flooring Installation</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#128736;</div>
+          <div class="service-title">Drywall &amp; Interior Construction</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#127912;</div>
+          <div class="service-title">Commercial Painting</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#128715;</div>
+          <div class="service-title">Furniture &amp; FF&amp;E Upgrades</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Projects (Loaded Dynamically from WebConfiguration -> JoelSite) -->
+  <section id="projects" class="section">
+    <div class="container">
+      <span class="section-tag">Portfolio</span>
+      <h2>Our Projects</h2>
+      <p class="section-sub">Showcase of hotel renovation projects, including location, scope of work, project duration, and contract value. Swipe photos on each project or tap to enlarge.</p>
+      <div id="projects-container" class="projects-list">
+        <div class="empty-state">Loading projects from WebConfiguration (JoelSite)...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section id="contact" class="section">
+    <div class="container">
+      <span class="section-tag">Get In Touch</span>
+      <h2>Contact Us</h2>
+      <p class="section-sub">Tell us about your next project.</p>
+
+      <div class="contact-info-grid">
+        <a id="contact-email-card" href="mailto:info@jseconstruction.com" class="contact-pill">
+          <div>
+            <strong>Email</strong>
+            <span id="contact-email-text">info@jseconstruction.com</span>
+          </div>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <div class="form-card">
+        <form id="contact-form">
+          <div class="field">
+            <label for="f-name">Name *</label>
+            <input id="f-name" name="name" type="text" required placeholder="Your full name" />
+          </div>
+          <div class="field">
+            <label for="f-email">Email *</label>
+            <input id="f-email" name="email" type="email" required placeholder="you@company.com" />
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone (Optional)</label>
+            <input id="f-phone" name="phone" type="tel" placeholder="(214) 555-0199" />
+          </div>
+          <div class="field">
+            <label for="f-message">Project Details / Message *</label>
+            <textarea id="f-message" name="message" required placeholder="Hotel location, scope of work, target timeline, and questions..."></textarea>
+          </div>
+          <button id="submit-btn" type="submit" class="btn btn-primary">Send Message</button>
+          <div id="form-status" class="status-msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> JSE Construction</p>
+    <p style="margin-top: 8px;">
+      Website developed by <a href="https://mftconsultant.com" target="_blank" rel="noopener noreferrer">mftconsultant.com</a>
+    </p>
+  </footer>
+
+  <!-- Image Lightbox -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close photo">&times;</button>
+    <img id="lightbox-img" src="" alt="Expanded project photo" />
+  </div>
+
+  <script>
+    const SHEET_ID = "1-d-b9R8rIrY5-0O5hwlJqYIqdvG0t3bfWJJlm96B038";
+    const SHEET_TAB = "JoelSite";
+    const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_TAB)}`;
+
+    let configState = {
+      email: "info@jseconstruction.com",
+      webAppUrl: "https://script.google.com/macros/s/AKfycby93DQpEDvfxP-50fT297GxRoCOFsYvlYuQ1jsgG6_umFhuxMD2G-oAIUTJIxvypBGK/exec"
+    };
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ",") {
+          row.push(field.trim());
+          field = "";
+        } else if (ch === "\r" && next === "\n") {
+          row.push(field.trim());
+          rows.push(row);
+          row = [];
+          field = "";
+          i++;
+        } else if (ch === "\n" || ch === "\r") {
+          row.push(field.trim());
+          rows.push(row);
+          row = [];
+          field = "";
+        } else {
+          field += ch;
+        }
+      }
+
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        rows.push(row);
+      }
+
+      if (rows.length < 2) return [];
+
+      const headers = rows[0].map((h) => h.toLowerCase().trim());
+      return rows
+        .slice(1)
+        .filter((r) => r.some((cell) => cell !== ""))
+        .map((r) => {
+          const obj = {};
+          headers.forEach((h, idx) => {
+            obj[h] = (r[idx] || "").trim();
+          });
+          return {
+            key_item: obj.key_item || "",
+            item_name: obj.item_name || "",
+            item_des: obj.item_des || "",
+            item_url: obj.item_url || ""
+          };
+        });
+    }
+
+    function toDirectImageUrl(url) {
+      if (!url) return "";
+      const trimmed = url.trim();
+      const driveMatch =
+        trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ||
+        trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+      }
+      return trimmed;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function applyConfig(rows) {
+      const projectsMap = new Map();
+
+      rows.forEach((row) => {
+        const keyRaw = (row.key_item || "").trim();
+        const keyLower = keyRaw.toLowerCase();
+
+        // Skip non-project config rows
+        if (
+          !keyRaw ||
+          keyLower === "phone" ||
+          keyLower === "number" ||
+          keyLower === "phone_number" ||
+          keyLower === "email" ||
+          keyLower === "email_inbox" ||
+          keyLower === "contact_email"
+        ) {
+          return;
+        }
+
+        if (keyLower === "web_app_url" || keyLower === "webapp_url" || keyLower === "form_endpoint") {
+          if (row.item_url) configState.webAppUrl = row.item_url.trim();
+          return;
+        }
+
+        if (keyLower === "company_name" || keyLower === "brand") {
+          if (row.item_name) {
+            document.getElementById("company-brand").textContent = row.item_name;
+            document.getElementById("hero-title").textContent = row.item_name;
+          }
+          if (row.item_des) {
+            document.getElementById("hero-desc").textContent = row.item_des;
+          }
+          return;
+        }
+
+        // Group multiple rows into one project using key_item
+        // (If key_item is generic "Project", also include item_name so distinct projects don't merge)
+        const groupKey = keyLower === "project"
+          ? `project::${(row.item_name || "").toLowerCase()}`
+          : keyLower;
+
+        if (!projectsMap.has(groupKey)) {
+          projectsMap.set(groupKey, {
+            key: keyRaw,
+            name: row.item_name || keyRaw,
+            description: row.item_des || "",
+            photos: []
+          });
+        }
+
+        const project = projectsMap.get(groupKey);
+        if (!project.name && row.item_name) project.name = row.item_name;
+        if (!project.description && row.item_des) project.description = row.item_des;
+        if (row.item_url) {
+          const imgUrl = toDirectImageUrl(row.item_url);
+          if (imgUrl && !project.photos.includes(imgUrl)) {
+            project.photos.push(imgUrl);
+          }
+        }
+      });
+
+      renderProjects(Array.from(projectsMap.values()));
+    }
+
+    function renderProjects(projects) {
+      const container = document.getElementById("projects-container");
+      container.innerHTML = "";
+
+      if (!projects.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            No project rows found yet. Add rows in your <strong>JoelSite</strong> tab with columns:
+            <code>key_item</code>, <code>item_name</code>, <code>item_des</code>, <code>item_url</code>.
+          </div>
+        `;
+        return;
+      }
+
+      projects.forEach((proj) => {
+        const card = document.createElement("article");
+        card.className = "project-card";
+
+        let galleryHtml = "";
+        if (proj.photos.length > 0) {
+          const singleClass = proj.photos.length === 1 ? " single" : "";
+          const imgs = proj.photos
+            .map(
+              (url, i) =>
+                `<img class="project-photo" src="${escapeHtml(url)}" alt="${escapeHtml(proj.name)} photo ${i + 1}" loading="lazy" />`
+            )
+            .join("");
+          galleryHtml = `<div class="project-gallery${singleClass}">${imgs}</div>`;
+        }
+
+        card.innerHTML = `
+          ${galleryHtml}
+          <div class="project-body">
+            <span class="project-key-badge">${escapeHtml(proj.key)}</span>
+            <h3 class="project-title">${escapeHtml(proj.name)}</h3>
+            ${proj.description ? `<p class="project-desc">${escapeHtml(proj.description)}</p>` : ""}
+            ${proj.photos.length > 1 ? `<div class="photo-count-hint">Swipe to view all ${proj.photos.length} photos &rarr;</div>` : ""}
+          </div>
+        `;
+
+        card.querySelectorAll(".project-photo").forEach((img) => {
+          img.addEventListener("click", () => openLightbox(img.src, img.alt));
+          img.addEventListener("error", () => img.remove());
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+
+    function openLightbox(src, alt) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt;
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImg.src = "";
+    }
+
+    document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    async function loadSheetConfig() {
+      try {
+        const res = await fetch(`${SHEET_CSV_URL}&_=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("Unable to fetch sheet CSV");
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+        applyConfig(rows);
+      } catch (err) {
+        document.getElementById("projects-container").innerHTML = `
+          <div class="empty-state">
+            Could not load live data from <strong>JoelSite</strong>.<br />
+            Make sure the sheet is shared as <em>Anyone with the link &rarr; Viewer</em> or published to the web as CSV.
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById("contact-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submit-btn");
+      const status = document.getElementById("form-status");
+
+      const name = document.getElementById("f-name").value.trim();
+      const email = document.getElementById("f-email").value.trim();
+      const phone = document.getElementById("f-phone").value.trim();
+      const message = document.getElementById("f-message").value.trim();
+
+      if (!name || !email || !message) {
+        status.className = "status-msg error";
+        status.textContent = "Please fill out Name, Email, and Message.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      status.className = "status-msg";
+      status.textContent = "";
+
+      try {
+        if (configState.webAppUrl) {
+          await fetch(configState.webAppUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ name, email, phone, message })
+          });
+        } else {
+          throw new Error("No Web App URL configured.");
+        }
+
+        status.className = "status-msg success";
+        status.textContent = "Thank you! Your inquiry has been sent.";
+        e.target.reset();
+      } catch (err) {
+        status.className = "status-msg error";
+        status.textContent = `Could not send automatically. Please email us directly at ${configState.email}.`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send Message";
+      }
+    });
+
+    loadSheetConfig();
+  </script>
+</body>
+</html>
